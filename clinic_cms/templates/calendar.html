@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* ================== Appointment Calendar Page ================== */
+
+.container-appoint {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Title */
+.container-appoint h2 {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #0d6efd;
+}
+
+/* Calendar box */
+#calendar {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* ================== Modal Design ================== */
+
+.modal-content {
+    border-radius: 18px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Modal Header */
+.modal-header {
+    background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+    color: #fff;
+    border-bottom: none;
+}
+
+.modal-title {
+    font-weight: bold;
+}
+
+/* Modal Body */
+.modal-body {
+    background: #f8f9fa;
+    padding: 25px;
+}
+
+/* Form Labels */
+.modal-body .form-label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs */
+.modal-body .form-control,
+.modal-body .form-select {
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    transition: 0.3s ease;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.15rem rgba(13,110,253,0.25);
+}
+
+/* Button */
+.modal-body button {
+    width: 100%;
+    border-radius: 14px;
+    font-weight: bold;
+    padding: 12px;
+    transition: 0.3s ease;
+}
+
+.modal-body button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13,110,253,0.4);
+}
+
+/* ================== Responsive ================== */
+
+@media (max-width: 768px) {
+    .container-appoint {
+        margin: 40px 10px;
+        padding: 15px;
+    }
+
+    .container-appoint h2 {
+        font-size: 20px;
+    }
+
+    #calendar {
+        padding: 10px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-appoint h2 {
+        font-size: 18px;
+    }
+
+    .modal-body button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+</style>
+
+<div class="container-appoint">
+
+    <h2>📅 {{ _("تقويم المواعيد") }}</h2>
+    <div id="calendar"></div>
+
+    <!-- Modal حجز الموعد -->
+    <div class="modal fade" id="bookAppointmentModal" tabindex="-1" aria-labelledby="bookAppointmentLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookAppointmentLabel">{{ _("حجز موعد جديد") }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('إغلاق') }}"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="{{ url_for('appointments.book_appointment') }}">
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3">
+                            {{ form.doctor.label(class="form-label") }}
+                            {{ form.doctor(class="form-select") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.start_time.label(class="form-label") }}
+                            {{ form.start_time(class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.end_time.label(class="form-label") }}
+                            {{ form.end_time(class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.reason.label(class="form-label") }}
+                            {{ form.reason(class="form-control") }}
+                        </div>
+                        <button type="submit" class="btn btn-primary">{{ _("حجز") }}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+

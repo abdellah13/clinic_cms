@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* ==========================
+   تصميم متطور لصفحة سياسة الخصوصية
+========================== */
+.container-footer {
+    width: 100%;
+    
+    margin: 60px auto;
+    padding: 50px 60px;
+    
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+    line-height: 1.85;
+    color: #2c2c2c;
+    font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.4s ease;
+    direction: inherit;
+}
+
+/* العناوين */
+.container-footer h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    color: #0d1b2a;
+    margin-bottom: 40px;
+}
+
+.container-footer h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    border-left: 6px solid #1e3a8a;
+    padding-left: 15px;
+    position: relative;
+}
+
+.container-footer h2::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: #1e88e5;
+    border-radius: 2px;
+}
+
+/* النصوص والفقرات */
+.container-footer p,
+.container-footer ul {
+    font-size: 1.05rem;
+    color: #333;
+    margin-bottom: 22px;
+}
+
+.container-footer ul {
+    padding-inline-start: 25px;
+}
+
+.container-footer ul li {
+    margin-bottom: 12px;
+    position: relative;
+    font-weight: 500;
+}
+
+.container-footer ul li::before {
+    content: "✔";
+    position: absolute;
+    left: -25px;
+    color: #1e88e5;
+    font-size: 1rem;
+}
+
+/* الروابط */
+.container-footer a {
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.container-footer a:hover {
+    color: #155ab6;
+    text-decoration: underline;
+}
+
+/* --- Media Queries --- */
+
+/* شاشات أصغر من 1200px */
+@media (max-width: 1200px) {
+    .container-footer {
+        padding: 45px 40px;
+    }
+    .container-footer h1 {
+        font-size: 2.6rem;
+    }
+    .container-footer h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* شاشات أصغر من 992px */
+@media (max-width: 992px) {
+    .container-footer {
+        padding: 35px 30px;
+    }
+    .container-footer h1 {
+        font-size: 2.4rem;
+    }
+    .container-footer h2 {
+        font-size: 1.6rem;
+    }
+    .container-footer p,
+    .container-footer ul {
+        font-size: 1rem;
+    }
+}
+
+/* شاشات أصغر من 768px */
+@media (max-width: 768px) {
+    .container-footer {
+        padding: 30px 20px;
+        margin: 40px auto;
+    }
+    .container-footer h1 {
+        font-size: 2.2rem;
+    }
+    .container-footer h2 {
+        font-size: 1.4rem;
+    }
+    .container-footer p,
+    .container-footer ul {
+        font-size: 0.95rem;
+    }
+    .container-footer ul li::before {
+        left: -20px;
+    }
+}
+
+/* شاشات أصغر من 480px */
+@media (max-width: 480px) {
+    .container-footer {
+        padding: 25px 15px;
+        margin: 30px auto;
+    }
+    .container-footer h1 {
+        font-size: 1.8rem;
+    }
+    .container-footer h2 {
+        font-size: 1.2rem;
+    }
+    .container-footer p,
+    .container-footer ul {
+        font-size: 0.9rem;
+    }
+    .container-footer ul li::before {
+        left: -18px;
+        font-size: 0.9rem;
+    }
+}
+
+</style>
+
+<div class="container my-5">
+    <div class="container-footer">
+        <h1>{{ _("سياسة الخصوصية") }}</h1>
+
+        <p>
+            {{ _("في") }} <strong>{{ _("عيادة الشفاء") }}</strong>،
+            {{ _("نحرص على حماية خصوصية مرضانا وضمان سرية جميع البيانات الشخصية والمعلومات الطبية.") }}
+        </p>
+
+        <h2>{{ _("جمع المعلومات") }}</h2>
+        <p>
+            {{ _("نقوم بجمع المعلومات الضرورية لتقديم الخدمات الطبية، مثل الاسم، البريد الإلكتروني، رقم الهاتف، والتاريخ الطبي. يتم تخزين هذه المعلومات بشكل آمن في نظامنا.") }}
+        </p>
+
+        <h2>{{ _("استخدام المعلومات") }}</h2>
+        <p>
+            {{ _("نستخدم بيانات المرضى فقط لتحسين جودة الخدمات، إدارة المواعيد، متابعة الحالات، وتقديم التوصيات الطبية المناسبة. لا يتم مشاركة البيانات مع أي جهة خارجية بدون موافقة المريض.") }}
+        </p>
+
+        <h2>{{ _("حماية المعلومات") }}</h2>
+        <p>
+            {{ _("نطبق أحدث الإجراءات الأمنية لحماية المعلومات، بما في ذلك تشفير البيانات، الوصول المحدود للموظفين المصرح لهم، وأنظمة النسخ الاحتياطي المنتظمة.") }}
+        </p>
+
+        <h2>{{ _("حقوق المرضى") }}</h2>
+        <ul>
+            <li>{{ _("حق الوصول إلى بياناتك الشخصية وطلب تعديلها إذا لزم الأمر.") }}</li>
+            <li>{{ _("حق طلب حذف بياناتك من النظام إذا توقفت عن استخدام خدماتنا.") }}</li>
+            <li>{{ _("حق معرفة كيفية استخدام بياناتك ولماذا تم جمعها.") }}</li>
+        </ul>
+
+        <p>
+            {{ _("لمزيد من المعلومات أو الاستفسارات، يمكنك التواصل معنا عبر صفحة") }}
+            <a href="{{ url_for('main.contact') }}">{{ _("تواصل معنا") }}</a>.
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+

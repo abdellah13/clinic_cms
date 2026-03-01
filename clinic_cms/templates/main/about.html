@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* ================= ABOUT / FOOTER PAGE ================= */
+
+.container-footer {
+    background: #ffffff;
+    padding: 40px 50px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    line-height: 1.9;
+    color: #2c3e50;
+    animation: fadeInUp 0.6s ease-in-out;
+}
+
+/* العنوان الرئيسي */
+.container-footer h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 32px;
+    color: #1e88e5;
+    position: relative;
+}
+
+.container-footer h1::after {
+    content: "";
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #1e88e5, #42a5f5);
+    display: block;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* العناوين الفرعية */
+.container-footer h2 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: #0d47a1;
+    border-inline-start: 4px solid #1e88e5;
+    border-radius: 10px;
+    padding-inline-start: 10px;
+}
+
+/* الفقرات */
+.container-footer p {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* القائمة */
+.container-footer ul {
+    margin-top: 15px;
+    padding-inline-start: 20px;
+}
+
+.container-footer ul li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    padding: 8px 12px;
+    background: #f5f9ff;
+    border-radius: 8px;
+    border-inline-start: 4px solid #1e88e5;
+}
+
+/* RTL & LTR تلقائي */
+html[dir="rtl"] .container-footer {
+    text-align: right;
+}
+html[dir="ltr"] .container-footer {
+    text-align: left;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+    .container-footer {
+        padding: 25px 20px;
+    }
+
+    .container-footer h1 {
+        font-size: 24px;
+    }
+
+    .container-footer h2 {
+        font-size: 18px;
+    }
+
+    .container-footer p,
+    .container-footer ul li {
+        font-size: 14px;
+    }
+}
+</style>
+<div class="container my-5">
+
+    <div class="container-footer">
+        <h1>{{ _("من نحن") }}</h1>
+
+        <p>
+            {{ _("مرحبًا بكم في") }} <strong>{{ _("عيادة الشفاء") }}</strong>،
+            {{ _("حيث نسعى لتقديم رعاية صحية متكاملة واحترافية لكل مرضانا.") }}
+            {{ _("تأسست عيادتنا بهدف توفير بيئة علاجية حديثة تجمع بين الخبرة الطبية والتقنيات الحديثة لضمان أفضل النتائج.") }}
+        </p>
+
+        <h2>{{ _("رؤيتنا") }}</h2>
+        <p>
+            {{ _("أن نكون من أبرز المراكز الطبية التي يعتمد عليها المجتمع في تقديم الرعاية الصحية بأعلى معايير الجودة والأمان.") }}
+        </p>
+
+        <h2>{{ _("رسالتنا") }}</h2>
+        <p>
+            {{ _("تقديم خدمات طبية شاملة ومتميزة، مع التركيز على راحة المريض، التوعية الصحية، والمتابعة الدقيقة لجميع الحالات الطبية.") }}
+        </p>
+
+        <h2>{{ _("قيمنا") }}</h2>
+        <ul>
+            <li>{{ _("الاحترافية: تقديم خدمات طبية دقيقة وعلمية.") }}</li>
+            <li>{{ _("الثقة: احترام خصوصية المرضى وأمان بياناتهم.") }}</li>
+            <li>{{ _("الرحمة: معاملة كل مريض باهتمام وعناية.") }}</li>
+            <li>{{ _("التطور: استخدام أحدث التقنيات الطبية والتعليم المستمر.") }}</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+
+

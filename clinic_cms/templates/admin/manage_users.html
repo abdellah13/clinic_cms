@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* ===============================
+   Users Manage Page
+================================ */
+
+.users-manage-container {
+    padding: 20px;
+}
+
+/* Title */
+.users-manage-title {
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 30px 0;
+}
+
+/* Card */
+.users-manage-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.users-manage-card-header {
+    background-color: #0d6efd;
+    border-radius: 10px;
+    width: 60%;
+    margin: auto;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 20px;
+    text-align: center;
+}
+
+/* Card body */
+.users-manage-card-body {
+    padding: 15px;
+}
+
+/* Table */
+.users-manage-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.users-manage-thead {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+.users-manage-th,
+.users-manage-td {
+    padding: 12px 14px;
+    text-align: center;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Zebra rows */
+.users-manage-row:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+/* Hover */
+.users-manage-row:hover {
+    background-color: #e9f2ff;
+}
+
+/* Badges */
+.users-manage-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background-color: #0dcaf0;
+    color: #000;
+    display: inline-block;
+}
+
+/* Actions container */
+.users-manage-actions {
+    display: flex;
+    justify-content: center;
+    gap: 6px; /* مسافة بين زر التعديل والحذف */
+}
+
+/* Buttons */
+.users-manage-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+/* زر تعديل */
+.users-manage-btn-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.users-manage-btn-warning:hover {
+    background-color: #ffcd39;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* زر حذف */
+.users-manage-btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.users-manage-btn-danger:hover {
+    background-color: #e4606d;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Inline form */
+.users-manage-form-inline {
+    display: inline-block;
+    margin: 0;
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+    .users-manage-card-body {
+        overflow-x: auto;
+    }
+
+    .users-manage-table {
+        min-width: 700px;
+    }
+}
+
+/* ===============================
+   RTL Support
+================================ */
+html[dir="rtl"] .users-manage-th,
+html[dir="rtl"] .users-manage-td {
+    text-align: center;
+}
+</style>
+<div class="users-manage-container">
+
+    <h1 class="users-manage-title mb-4">{{ _('إدارة المستخدمين') }}</h1>
+
+    <div class="users-manage-card">
+        <div class="users-manage-card-header">
+            {{ _('قائمة بجميع مستخدمي النظام') }}
+        </div>
+
+        <div class="users-manage-card-body">
+            <table class="users-manage-table">
+                <thead class="users-manage-thead">
+                    <tr>
+                        <th class="users-manage-th">{{ _('الاسم') }}</th>
+                        <th class="users-manage-th">{{ _('اسم المستخدم') }}</th>
+                        <th class="users-manage-th">{{ _('البريد الإلكتروني') }}</th>
+                        <th class="users-manage-th">{{ _('الدور') }}</th>
+                        <th class="users-manage-th">{{ _('تاريخ الانضمام') }}</th>
+                        <th class="users-manage-th">{{ _('الإجراءات') }}</th>
+                    </tr>
+                </thead>
+
+                <tbody class="users-manage-tbody">
+                    {% for user in users %}
+                    <tr class="users-manage-row">
+
+                        <td class="users-manage-td">
+                            {{ user.first_name }} {{ user.last_name }}
+                        </td>
+
+                        <td class="users-manage-td">
+                            {{ user.username }}
+                        </td>
+
+                        <td class="users-manage-td">
+                            {{ user.email }}
+                        </td>
+
+                        <td class="users-manage-td">
+                            <span class="users-manage-badge">
+                                {{ user.role.name }}
+                            </span>
+                        </td>
+
+                        <td class="users-manage-td">
+                            {% if user.joined_at %}
+                                {{ user.joined_at.strftime('%Y-%m-%d') }}
+                            {% else %}
+                                {{ _('غير محدد') }}
+                            {% endif %}
+                        </td>
+
+                        <td class="users-manage-td">
+                            <div class="users-manage-actions">
+
+                                <!-- زر تعديل -->
+                                <a href="{{ url_for('admin.edit_user', user_id=user.id) }}"
+                                   class="users-manage-btn users-manage-btn-warning">
+                                    {{ _('تعديل') }}
+                                </a>
+
+                                <!-- زر حذف -->
+                                <form action="{{ url_for('admin.delete_user', user_id=user.id) }}"
+                                      method="POST"
+                                      class="users-manage-form-inline"
+                                      onsubmit="return confirm('{{ _('هل أنت متأكد من حذف هذا المستخدم؟') }}');">
+                                    <button type="submit"
+                                            class="users-manage-btn users-manage-btn-danger">
+                                        {{ _('حذف') }}
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+

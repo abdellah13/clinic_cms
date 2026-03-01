@@ -1,0 +1,223 @@
+{% extends "admin/dashboard.html" %}
+{% block content %}
+
+<STYle>
+    /* ===============================
+   Prescription Create Page
+================================ */
+
+.prescription-container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Card */
+.prescription-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+    padding: 30px 35px;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Title */
+.prescription-title {
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+/* Alerts */
+.alert {
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.alert-error {
+    background-color: #ffe5e5;
+    color: #b30000;
+    border-left: 4px solid #dc3545;
+}
+
+.alert-success {
+    background-color: #e6fffa;
+    color: #0f5132;
+    border-left: 4px solid #198754;
+}
+
+/* Form */
+.prescription-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+/* Inputs */
+.form-group select,
+.form-group textarea {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    font-size: 0.95rem;
+    transition: 0.2s ease;
+    outline: none;
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.15rem rgba(13,110,253,.25);
+}
+
+/* Button */
+.btn-submit {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background-color: #0d6efd;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   Animation
+================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 576px) {
+
+    .prescription-card {
+        padding: 20px;
+    }
+
+    .prescription-title {
+        font-size: 1.4rem;
+    }
+
+    .btn-submit {
+        font-size: 0.95rem;
+    }
+}
+
+/* ===============================
+   RTL Support
+================================ */
+html[dir="rtl"] .alert-error {
+    border-left: none;
+    border-right: 4px solid #dc3545;
+}
+
+html[dir="rtl"] .alert-success {
+    border-left: none;
+    border-right: 4px solid #198754;
+}
+</STYle>
+
+<div class="prescription-container">
+    <div class="prescription-card">
+
+        <h2 class="prescription-title">🩺 إنشاء وصفة طبية جديدة</h2>
+
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+            <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <form method="POST" class="prescription-form">
+
+            <div class="form-group">
+                <label>المريض</label>
+                <select name="patient_id" required>
+                    {% for patient in patients %}
+                        <option value="{{ patient.id }}">
+                            {{ patient.first_name }} {{ patient.last_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الطبيب</label>
+                <select name="doctor_id" required>
+                    {% for doctor in doctors %}
+                        <option value="{{ doctor.id }}">
+                            {{ doctor.first_name }} {{ doctor.last_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الأدوية</label>
+                <textarea name="medication" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>الجرعات</label>
+                <textarea name="dosage" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>التعليمات</label>
+                <textarea name="instructions" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                💊 إنشاء الوصفة
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+
+
+

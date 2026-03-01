@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="mb-4">{{ _("لوحة تحكم المساعد") }}</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-header">{{ _("المواعيد المعلقة للمراجعة") }}</div>
+                <div class="card-body dashboard-stat">
+                    <div class="stat-value text-white">{{ stats.pending_appointments }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-header">{{ _("المهام المعلقة") }}</div>
+                <div class="card-body dashboard-stat">
+                    <div class="stat-value text-white">{{ stats.pending_tasks }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">{{ _("رسائل غير مقروءة") }}</div>
+                <div class="card-body dashboard-stat">
+                    <div class="stat-value text-white">{{ stats.unread_messages }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">{{ _("إجراءات سريعة") }}</div>
+                <div class="card-body">
+                    <a href="{{ url_for('appointments.my_appointments') }}" class="btn btn-primary w-100 mb-2">{{ _("إدارة المواعيد") }}</a>
+                    <a href="{{ url_for('tasks.new_task') }}" class="btn btn-outline-primary w-100 mb-2">{{ _("إنشاء مهمة جديدة") }}</a>
+                    <a href="{{ url_for('communication.inbox') }}" class="btn btn-outline-info w-100">{{ _("صندوق الوارد") }}</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">{{ _("المهام المعينة لي") }}</div>
+                <div class="card-body">
+                    <p class="text-muted">{{ _("سيتم عرض قائمة بالمهام المعينة لك هنا.") }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}
+

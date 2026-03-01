@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* ================= PAGE TITLE ================= */
+h1 {
+    color: #2a7de1;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* ================= CARD ================= */
+.card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    padding: 25px;
+    max-width: 800px;
+}
+
+/* ================= MESSAGE INFO ================= */
+.card p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #444;
+}
+
+.card strong {
+    color: #222;
+}
+
+/* ================= MESSAGE BODY ================= */
+.card hr {
+    margin: 18px 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+.card p:last-of-type {
+    background: #f7f9fc;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.6;
+    font-size: 15px;
+    color: #333;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: #2a7de1;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1f5fb0;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #545b62;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+    .card {
+        padding: 18px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+}
+</style>
+<h1>{{ _("عرض الرسالة") }}</h1>
+
+<div class="card p-3 mb-3">
+    <p><strong>{{ _("المرسل") }}:</strong> {{ message.sender.get_full_name() }} ({{ message.sender.role.name }})</p>
+    <p><strong>{{ _("المستلم") }}:</strong> {{ message.recipient.get_full_name() }} ({{ message.recipient.role.name }})</p>
+    <p><strong>{{ _("الموضوع") }}:</strong> {{ message.subject }}</p>
+    <p><strong>{{ _("تاريخ الإرسال") }}:</strong> {{ message.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+    <hr>
+    <p>{{ message.body }}</p>
+
+    <a href="{{ url_for('communication.reply_message', message_id=message.id) }}" class="btn btn-primary">
+    {{ _("رد") }}
+</a>
+<a href="{{ url_for('communication.inbox') }}" class="btn btn-secondary">
+    {{ _("العودة إلى صندوق الوارد") }}
+</a>
+</div>
+{% endblock %}
+

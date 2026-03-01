@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* home .html */
+
+.container-home{
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 70px auto;
+    width: 100%;
+    height: 300px;
+    background-color: #333;
+    color: #fff;
+    border-radius: 6px;
+}
+.container-home h2{
+font-size: 2.5rem;
+font-weight: bold;
+color: #fff;
+}
+.container-home p{
+font-size: 1rem;
+}
+
+.btn{
+ background: linear-gradient( 0deg, rgba(63, 94, 251, 1) 0%, rgba(70, 135, 252, 1) 100% );
+color: #fff;
+font-size: 16px; 
+padding: 1em 3.3em;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+will-change: transform;
+transform: perspective(200px) rotateX(15deg);
+transition: all 0.3s;
+border-bottom: 2px solid rgba(70, 135, 252, 1);
+box-shadow: rgba(63, 94, 251, 0.2) 0px 40px 29px 0px;
+
+}
+
+.btn:hover {
+  transform: perspective(180px) rotateX(30deg) translateY(2px);
+}
+
+.btn:active {
+  transform: perspective(170px) rotateX(36deg) translateY(5px);
+}
+
+/* --- تصميم أساسي موجود لديك --- */
+
+/* --- Media Queries --- */
+
+/* شاشات أصغر من 1200px (لابتوبات كبيرة ومتوسطة) */
+@media (max-width: 1200px) {
+    .container-home {
+        height: 250px;
+        gap: 25px;
+        margin: 50px auto;
+    }
+    .container-home h2 {
+        font-size: 2.2rem;
+    }
+    .container-home p {
+        font-size: 0.95rem;
+    }
+    .btn {
+        padding: 0.9em 3em;
+        font-size: 15px;
+    }
+}
+
+/* شاشات أصغر من 992px (تابلت) */
+@media (max-width: 992px) {
+    .container-home {
+        flex-direction: column;
+        height: auto;
+        padding: 30px 20px;
+        gap: 20px;
+    }
+    .container-home h2 {
+        font-size: 2rem;
+    }
+    .container-home p {
+        font-size: 0.9rem;
+    }
+    .btn {
+        padding: 0.8em 2.5em;
+        font-size: 14px;
+    }
+}
+
+/* شاشات أصغر من 768px (هواتف كبيرة) */
+@media (max-width: 768px) {
+    .container-home {
+        width: 90%;
+        margin: 40px auto;
+        gap: 15px;
+    }
+    .container-home h2 {
+        font-size: 1.8rem;
+    }
+    .container-home p {
+        font-size: 0.85rem;
+    }
+    .btn {
+        padding: 0.7em 2em;
+        font-size: 13px;
+    }
+}
+
+/* شاشات أصغر من 480px (هواتف صغيرة) */
+@media (max-width: 480px) {
+    .container-home {
+        width: 95%;
+        height: auto;
+        padding: 20px 10px;
+        gap: 12px;
+    }
+    .container-home h2 {
+        font-size: 1.5rem;
+    }
+    .container-home p {
+        font-size: 0.8rem;
+    }
+    .btn {
+        padding: 0.6em 1.8em;
+        font-size: 12px;
+    }
+}
+</style>
+<div class="container-home text-center">
+    <h2 class="display-4 mb-4">{{ _("مرحبًا بكم في عيادة الشفاء") }}</h2>
+    <p>{{ _("نقدم لك أفضل خدمات الرعاية الطبية باحترافية وثقة.") }}</p>
+    <a href="{{ url_for('main.contact') }}" class="btn btn-success mt-3">{{ _("تواصل معنا") }}</a>
+</div>
+{% endblock %}
+
+

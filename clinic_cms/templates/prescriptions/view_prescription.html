@@ -1,0 +1,168 @@
+{% extends "admin/dashboard.html" %}
+{% block content %}
+
+<style>
+    /* ===============================
+   Prescription View Page
+================================ */
+
+.prescription-view-container {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Card */
+.prescription-view-card {
+    background: #ffffff;
+    max-width: 700px;
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    padding: 30px 35px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Title */
+.prescription-view-title {
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+/* Info (patient & doctor) */
+.prescription-info {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f8f9fa;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.prescription-info span {
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+/* Sections */
+.prescription-section {
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    background-color: #fdfefe;
+    border-left: 4px solid #0d6efd;
+    border-radius: 8px;
+}
+
+.prescription-section h4 {
+    margin-bottom: 6px;
+    color: #0d6efd;
+    font-size: 1.05rem;
+}
+
+.prescription-section p {
+    margin: 0;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* Back button */
+.btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 22px;
+    background-color: #6c757d;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-back:hover {
+    background-color: #5a6268;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+/* ===============================
+   Animation
+================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 576px) {
+
+    .prescription-view-card {
+        padding: 20px;
+    }
+
+    .prescription-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .prescription-view-title {
+        font-size: 1.4rem;
+    }
+}
+
+/* ===============================
+   RTL Support
+================================ */
+html[dir="rtl"] .prescription-section {
+    border-left: none;
+    border-right: 4px solid #0d6efd;
+}
+</style>
+
+<div class="prescription-view-container">
+    <div class="prescription-view-card">
+
+        <h2 class="prescription-view-title">عرض الوصفة الطبية</h2>
+
+        <div class="prescription-info">
+            <p><span>المريض:</span> {{ prescription.patient.get_full_name() }}</p>
+            <p><span>الطبيب:</span> {{ prescription.doctor.get_full_name() }}</p>
+        </div>
+
+        <div class="prescription-section">
+            <h4>الأدوية</h4>
+            <p>{{ prescription.medication }}</p>
+        </div>
+
+        <div class="prescription-section">
+            <h4>الجرعات</h4>
+            <p>{{ prescription.dosage }}</p>
+        </div>
+
+        <div class="prescription-section">
+            <h4>تعليمات</h4>
+            <p>{{ prescription.instructions }}</p>
+        </div>
+
+        <a href="{{ url_for('prescriptions.prescriptions_list') }}" class="btn-back">
+            ⬅ العودة إلى القائمة
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

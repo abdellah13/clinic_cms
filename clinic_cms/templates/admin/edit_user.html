@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* ========== Edit User Page ========== */
+
+.edit-user-page {
+    margin-top: 80px;
+    margin-bottom: 80px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Card */
+.edit-user-card {
+    border-radius: 18px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+}
+
+/* Header */
+.edit-user-header {
+    background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+    color: #fff;
+    padding: 18px;
+}
+
+.edit-user-header h4 {
+    margin: 0;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Body */
+.edit-user-body {
+    padding: 30px 25px;
+    background: #f8f9fa;
+}
+
+/* Form */
+.edit-user-form .form-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.edit-user-form .form-control,
+.edit-user-form .form-select {
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    transition: 0.3s ease;
+}
+
+.edit-user-form .form-control:focus,
+.edit-user-form .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+}
+
+/* Button Save */
+.edit-user-form button {
+    border-radius: 14px;
+    font-weight: bold;
+    padding: 12px;
+    transition: 0.3s ease;
+}
+
+.edit-user-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+}
+
+/* Footer */
+.edit-user-card .card-footer {
+    background: #ffffff;
+    border-top: 1px solid #eee;
+    padding: 12px;
+}
+
+.edit-user-card .card-footer a {
+    border-radius: 20px;
+    padding: 6px 16px;
+    transition: 0.3s ease;
+}
+
+.edit-user-card .card-footer a:hover {
+    background: #6c757d;
+    color: #fff;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* ========== Responsive ========== */
+
+@media (max-width: 768px) {
+    .edit-user-page {
+        margin-top: 40px;
+    }
+
+    .edit-user-body {
+        padding: 20px 15px;
+    }
+
+    .edit-user-header h4 {
+        font-size: 18px;
+    }
+
+    .edit-user-form button {
+        font-size: 15px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .edit-user-header h4 {
+        font-size: 16px;
+    }
+
+    .edit-user-form .form-control,
+    .edit-user-form .form-select {
+        font-size: 14px;
+    }
+}
+</style>
+
+<div class="container edit-user-page">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card edit-user-card">
+
+                <div class="card-header edit-user-header text-center">
+                    <h4>{{ _("تعديل بيانات المستخدم") }}</h4>
+                </div>
+
+                <div class="card-body edit-user-body">
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                      {% if messages %}
+                        {% for category, message in messages %}
+                          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                          </div>
+                        {% endfor %}
+                      {% endif %}
+                    {% endwith %}
+
+                    <form method="POST" class="edit-user-form">
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("الاسم الأول") }}</label>
+                            <input type="text" name="first_name"
+                                   class="form-control"
+                                   value="{{ user.first_name }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("اسم العائلة") }}</label>
+                            <input type="text" name="last_name"
+                                   class="form-control"
+                                   value="{{ user.last_name }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("اسم المستخدم") }}</label>
+                            <input type="text" name="username"
+                                   class="form-control"
+                                   value="{{ user.username }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("البريد الإلكتروني") }}</label>
+                            <input type="email" name="email"
+                                   class="form-control"
+                                   value="{{ user.email }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("الدور") }}</label>
+                            <select name="role_id"
+                                    class="form-select" required>
+                                {% for role in roles %}
+                                    <option value="{{ role.id }}"
+                                        {% if user.role_id == role.id %}selected{% endif %}>
+                                        {{ role.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                {{ _("حفظ التعديلات") }}
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="card-footer text-center">
+                    <a href="{{ url_for('admin.manage_users') }}"
+                       class="btn btn-outline-secondary btn-sm">
+                        {{ _("العودة إلى إدارة المستخدمين") }}
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

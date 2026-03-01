@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-form">
+    <h1>{{ _('إدارة الموعد') }} {{ appointment.id }}</h1>
+    <div class="container-appoi">
+        
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.status.label }} {{ form.status(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.admin_notes.label }} {{ form.admin_notes(class="form-control") }}
+            </div>
+
+            <button type="submit" class="btn-2 btn-primary">{{ _('تحديث') }}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* my appointments */
+.appointments-container {
+    
+    margin: 40px auto;
+    padding: 20px;
+}
+.appointments-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.appointments-card{
+    
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.appointments-card-body {
+   
+    padding: 20px;
+}
+/* Table */
+.appointments-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+
+}
+
+.appointments-thead {
+    background-color: #f4f6f9;
+}
+.appointments-th,
+.appointments-td {
+    padding: 12px 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.appointments-th {
+    font-weight: 600;
+    color: #34495e;
+    border-bottom: 2px solid #e0e0e0;
+}
+.appointments-td {
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+.appointments-row:hover {
+    background-color: #f9fbfd;
+}
+/* Badges */
+.appointments-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.appointments-badge-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.appointments-badge-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+.appointments-badge-secondary {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+/* Buttons */
+.appointments-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.appointments-btn-info {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.appointments-btn-info:hover {
+    background-color: #217dbb;
+}
+.appointments-btn-danger {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.appointments-btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.appointments-btn-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+/* RTL Support */
+html[dir="rtl"] .appointments-th,
+html[dir="rtl"] .appointments-td {
+    text-align: right;
+}
+html[dir="rtl"] .appointments-btn {
+    margin-left: 0;
+    margin-right: 5px;
+}
+
+
+/* Responsive */
+/* Responsive: keep table as table */
+@media (max-width: 768px) {
+    .appointments-card-body {
+        overflow-x: auto;   /* سحب يمين ويسار */
+    }
+
+    .appointments-table {
+        min-width: 700px;   /* يمنع تكسّر الأعمدة */
+    }
+}
+</style>
+<div class="appointments-container">
+
+    <h1 class="appointments-title mb-4">{{ _(title) }}</h1>
+
+    <div class="appointments-card">
+        <div class="appointments-card-body">
+
+            <table class="appointments-table">
+                <thead class="appointments-thead">
+                    <tr>
+                        <th class="appointments-th">{{ _("المريض") }}</th>
+                        <th class="appointments-th">{{ _("الطبيب") }}</th>
+                        <th class="appointments-th">{{ _("وقت البدء") }}</th>
+                        <th class="appointments-th">{{ _("وقت الانتهاء") }}</th>
+                        <th class="appointments-th">{{ _("الحالة") }}</th>
+                        <th class="appointments-th">{{ _("الإجراءات") }}</th>
+                    </tr>
+                </thead>
+
+                <tbody class="appointments-tbody">
+                    {% for appointment in appointments %}
+                    <tr class="appointments-row">
+                        <td class="appointments-td">
+                            {{ appointment.patient.first_name }} {{ appointment.patient.last_name }}
+                        </td>
+                        <td class="appointments-td">
+                            {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}
+                        </td>
+                        <td class="appointments-td">
+                            {{ appointment.start_time.strftime('%Y-%m-%d %H:%M') }}
+                        </td>
+                        <td class="appointments-td">
+                            {{ appointment.end_time.strftime('%Y-%m-%d %H:%M') }}
+                        </td>
+                        <td class="appointments-td">
+                            {% if appointment.status == 'Confirmed' %}
+                                <span class="appointments-badge appointments-badge-success">
+                                    {{ _("مؤكد") }}
+                                </span>
+                            {% elif appointment.status == 'Pending' %}
+                                <span class="appointments-badge appointments-badge-warning">
+                                    {{ _("قيد الانتظار") }}
+                                </span>
+                            {% else %}
+                                <span class="appointments-badge appointments-badge-secondary">
+                                    {{ _("ملغى") }}
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td class="appointments-td">
+                            {% if current_user.role.name == 'Admin' %}
+                                <a href="{{ url_for('appointments.manage_appointment', appointment_id=appointment.id) }}"
+                                   class="appointments-btn appointments-btn-info">
+                                   {{ _("إدارة") }}
+                                </a>
+                            {% elif current_user.role.name == 'Patient' and appointment.status == 'Pending' %}
+                                <a href="#" class="appointments-btn appointments-btn-danger appointments-btn-disabled">
+                                    {{ _("إلغاء (غير مفعل)") }}
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>
+{% endblock content %}

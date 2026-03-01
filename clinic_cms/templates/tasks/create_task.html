@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* create news tasks */
+
+/* ===============================
+   Tasks Form Page Styles
+   =============================== */
+
+.tasks-form-container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.tasks-form {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.tasks-form-fieldset {
+    border: none;
+    padding: 0;
+}
+
+.tasks-form-legend {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.tasks-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.tasks-form-label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+.tasks-form-input,
+.tasks-form-textarea,
+.tasks-form-select {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.tasks-form-input:focus,
+.tasks-form-textarea:focus,
+.tasks-form-select:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52,152,219,0.3);
+}
+
+.tasks-form-textarea {
+    resize: vertical;
+}
+
+.tasks-form-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 3px;
+}
+
+.tasks-form-btn {
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tasks-form-btn:hover {
+    background-color: #217dbb;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .tasks-form {
+        padding: 20px;
+    }
+}
+
+/* RTL support */
+html[dir="rtl"] .tasks-form-label,
+html[dir="rtl"] .tasks-form-input,
+html[dir="rtl"] .tasks-form-textarea,
+html[dir="rtl"] .tasks-form-select {
+    text-align: right;
+}
+</style>
+
+<div class="tasks-form-container">
+    <form method="POST" action="" class="tasks-form p-4 p-md-5 border rounded-3 bg-light">
+        {{ form.hidden_tag() }}
+
+        <fieldset class="tasks-form-fieldset">
+            <legend class="tasks-form-legend mb-4 border-bottom">{{ _(title) }}</legend>
+
+            <div class="tasks-form-group mb-3">
+                {{ form.title.label(class="tasks-form-label") }}
+                {{ form.title(class="tasks-form-input") }}
+                {% for error in form.title.errors %}
+                    <span class="tasks-form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="tasks-form-group mb-3">
+                {{ form.description.label(class="tasks-form-label") }}
+                {{ form.description(class="tasks-form-textarea", rows="5") }}
+                {% for error in form.description.errors %}
+                    <span class="tasks-form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 tasks-form-group mb-3">
+                    {{ form.assigned_to.label(class="tasks-form-label") }}
+                    {{ form.assigned_to(class="tasks-form-select") }}
+                    {% for error in form.assigned_to.errors %}
+                        <span class="tasks-form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                <div class="col-md-6 tasks-form-group mb-3">
+                    {{ form.due_date.label(class="tasks-form-label") }}
+                    {{ form.due_date(class="tasks-form-input") }}
+                    {% for error in form.due_date.errors %}
+                        <span class="tasks-form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="tasks-form-group mb-3">
+                {{ form.status.label(class="tasks-form-label") }}
+                {{ form.status(class="tasks-form-select") }}
+                {% for error in form.status.errors %}
+                    <span class="tasks-form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+        </fieldset>
+
+        <div class="tasks-form-group">
+            {{ form.submit(class="tasks-form-btn") }}
+        </div>
+    </form>
+</div>
+
+{% endblock %}

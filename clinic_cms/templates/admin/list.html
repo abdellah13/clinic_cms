@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="mb-4">{{ _('قوالب الإدارة') }}</h1>
+
+{% if html_files %}
+    <div class="list-group">
+        {% for file in html_files %}
+            <a href="{{ url_for('admin.view_template', template_name=file) }}" 
+               class="list-group-item list-group-item-action" target="_blank">
+               {{ file }}
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning">
+        {{ _('لا توجد قوالب HTML في مجلد الإدارة.') }}
+    </div>
+{% endif %}
+
+{% endblock %}
+

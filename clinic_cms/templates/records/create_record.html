@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* ==========================
+   تصميم حديث لنموذج إدخال البيانات الطبية
+========================== */
+.content-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.content-section form {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.content-section legend {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #1e88e5;
+    padding-bottom: 10px;
+}
+
+.content-section .form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+    color: #333;
+}
+
+.content-section .form-control {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.content-section .form-control:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 5px rgba(30, 136, 229, 0.3);
+}
+
+.content-section .text-danger {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    display: block;
+}
+
+/* زر الإرسال */
+.content-section .btn-primary {
+    background: linear-gradient(90deg, #3f5efb, #4687fc);
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 0;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-section .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(63, 94, 251, 0.3);
+}
+
+.content-section .btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 12px rgba(63, 94, 251, 0.2);
+}
+
+/* --- Media Queries --- */
+
+/* شاشات أصغر من 992px */
+@media (max-width: 992px) {
+    .content-section form {
+        padding: 35px;
+    }
+    .content-section legend {
+        font-size: 1.6rem;
+    }
+}
+
+/* شاشات أصغر من 768px */
+@media (max-width: 768px) {
+    .content-section form {
+        padding: 25px;
+    }
+    .content-section legend {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+}
+
+/* شاشات أصغر من 480px */
+@media (max-width: 480px) {
+    .content-section form {
+        padding: 20px;
+    }
+    .content-section legend {
+        font-size: 1.3rem;
+    }
+    .content-section .form-control {
+        font-size: 0.95rem;
+        padding: 8px 10px;
+    }
+    .content-section .btn-primary {
+        font-size: 0.95rem;
+        padding: 10px 0;
+    }
+}
+</style>
+    <div class="content-section">
+        <form method="POST" action="" class="p-4 p-md-5 border rounded-3 bg-light">
+            {{ form.hidden_tag() }}
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">
+                    {{ _(title) }} {{ _("للمريض:") }} {{ patient.first_name }} {{ patient.last_name }}
+                </legend>
+                
+                <div class="form-group mb-3" style="display: none;">
+                    {{ form.patient.label(class="form-control-label") }}
+                    {{ form.patient(class="form-select") }}
+                </div>
+                
+                <div class="form-group mb-3">
+                    {{ form.diagnosis.label(class="form-control-label") }}
+                    {{ form.diagnosis(class="form-control", rows="3") }}
+                    {% for error in form.diagnosis.errors %}
+                        <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                
+                <div class="form-group mb-3">
+                    {{ form.notes.label(class="form-control-label") }}
+                    {{ form.notes(class="form-control", rows="5") }}
+                    {% for error in form.notes.errors %}
+                        <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                
+                <div class="form-group mb-3">
+                    {{ form.prescription.label(class="form-control-label") }}
+                    {{ form.prescription(class="form-control", rows="5") }}
+                    {% for error in form.prescription.errors %}
+                        <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary w-100") }}
+            </div>
+        </form>
+    </div>
+{% endblock content %}
+

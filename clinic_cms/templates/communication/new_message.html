@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* ================= FORM CONTAINER ================= */
+form {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    max-width: 700px;
+}
+
+/* ================= TITLE ================= */
+h1 {
+    color: #2a7de1;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* ================= FORM GROUP ================= */
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* ================= LABEL ================= */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* ================= INPUTS ================= */
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 14px;
+    transition: 0.25s;
+    background: #fafafa;
+}
+
+/* Focus Effect */
+.form-control:focus {
+    outline: none;
+    border-color: #2a7de1;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(42,125,225,0.15);
+}
+
+/* ================= TEXTAREA ================= */
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-success {
+    background: #2ecc71;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background: #27ae60;
+}
+
+/* ================= SPACING ================= */
+.mt-3 {
+    margin-top: 15px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+    form {
+        padding: 18px;
+    }
+
+}
+</style>
+<h1>{{ _("إرسال رسالة جديدة") }}</h1>
+
+<form method="POST">
+    <div class="form-group">
+        <label>{{ _("إلى") }}</label>
+        <select name="recipient_id" required class="form-control">
+            {% for user in users %}
+                <option value="{{ user.id }}">{{ user.get_full_name() }} ({{ user.role.name }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>{{ _("الموضوع") }}</label>
+        <input type="text" name="subject" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+        <label>{{ _("نص الرسالة") }}</label>
+        <textarea name="body" rows="5" class="form-control" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">{{ _("إرسال") }}</button>
+</form>
+{% endblock %}
+
+
+

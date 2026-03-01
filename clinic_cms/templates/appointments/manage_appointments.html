@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* ===============================
+   Appointments Manage Page
+================================ */
+
+.appointments-manage-container {
+    padding: 20px;
+}
+
+/* Title */
+.appointments-manage-title {
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* Card */
+.appointments-manage-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+/* Card body */
+.appointments-manage-card-body {
+    padding: 15px;
+}
+
+/* Table */
+.appointments-manage-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.appointments-manage-thead {
+    background-color: #239beb;
+    color: #fff;
+}
+
+.appointments-manage-th,
+.appointments-manage-td {
+    padding: 12px 14px;
+    text-align: center;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Zebra rows */
+.appointments-manage-row:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+/* Hover */
+.appointments-manage-row:hover {
+    background-color: #e9f2ff;
+}
+
+/* Status badges */
+.appointments-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.appointments-badge-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.appointments-badge-warning {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.appointments-badge-secondary {
+    background-color: #e2e3e5;
+    color: #41464b;
+}
+
+/* Actions */
+.appointments-manage-actions {
+    display: flex;
+    justify-content: center;
+}
+
+/* Button */
+.appointments-manage-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.appointments-manage-btn-primary {
+    background-color: #0dcaf0;
+    color: #000;
+}
+
+.appointments-manage-btn-primary:hover {
+    background-color: #31d2f2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   Responsive (keep table shape)
+================================ */
+@media (max-width: 768px) {
+
+    .appointments-manage-card-body {
+        overflow-x: auto;
+    }
+
+    .appointments-manage-table {
+        min-width: 700px;
+    }
+
+}
+
+/* ===============================
+   RTL Support
+================================ */
+html[dir="rtl"] .appointments-manage-th,
+html[dir="rtl"] .appointments-manage-td {
+    text-align: center;
+}
+</style>
+<div class="appointments-manage-container">
+
+    <h1 class="appointments-manage-title mb-4">{{ _('إدارة المواعيد') }}</h1>
+
+    <div class="appointments-manage-card">
+        <div class="appointments-manage-card-body">
+            <table class="appointments-manage-table">
+                <thead class="appointments-manage-thead">
+                    <tr>
+                        <th class="appointments-manage-th">{{ _('رقم') }}</th>
+                        <th class="appointments-manage-th">{{ _('المريض') }}</th>
+                        <th class="appointments-manage-th">{{ _('الطبيب') }}</th>
+                        <th class="appointments-manage-th">{{ _('وقت البدء') }}</th>
+                        <th class="appointments-manage-th">{{ _('وقت الانتهاء') }}</th>
+                        <th class="appointments-manage-th">{{ _('الحالة') }}</th>
+                        <th class="appointments-manage-th">{{ _('إجراءات') }}</th>
+                    </tr>
+                </thead>
+
+                <tbody class="appointments-manage-tbody">
+                    {% for appointment in appointments %}
+                    <tr class="appointments-manage-row">
+                        <td class="appointments-manage-td">{{ appointment.id }}</td>
+                        <td class="appointments-manage-td">{{ appointment.patient.get_full_name() }}</td>
+                        <td class="appointments-manage-td">{{ appointment.doctor.get_full_name() }}</td>
+                        <td class="appointments-manage-td">{{ appointment.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="appointments-manage-td">{{ appointment.end_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="appointments-manage-td">
+                            {% if appointment.status == 'Confirmed' %}
+                                <span class="appointments-badge appointments-badge-success">{{ _('مؤكد') }}</span>
+                            {% elif appointment.status == 'Pending' %}
+                                <span class="appointments-badge appointments-badge-warning">{{ _('قيد الانتظار') }}</span>
+                            {% else %}
+                                <span class="appointments-badge appointments-badge-secondary">{{ _('ملغى') }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="appointments-manage-td">
+                            <div class="appointments-manage-actions">
+                                <a href="{{ url_for('appointments.manage_appointment', appointment_id=appointment.id) }}"
+                                   class="appointments-manage-btn appointments-manage-btn-primary">
+                                   {{ _('تعديل') }}
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="appointments-manage-td text-center">{{ _('لا توجد مواعيد') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

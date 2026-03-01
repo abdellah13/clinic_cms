@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block content %}
+
+<STYle>
+    /* ===============================
+   User Registration / Sign Up Form
+================================ */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 550px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    padding: 30px 25px;
+}
+
+/* العنوان */
+.auth-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #0d6efd;
+}
+
+/* الصفوف المتعددة الحقول */
+.form-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.form-control, .form-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    transition: 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+}
+
+/* رسائل الأخطاء */
+.form-error {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 3px;
+}
+
+/* زر الإرسال */
+.btn-submit {
+    width: 100%;
+    padding: 10px 0;
+    background-color: #0d6efd;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #0b5ed7;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* أسفل النموذج */
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.auth-footer a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .form-row {
+        flex-direction: column;
+    }
+}
+
+/* RTL support */
+html[dir="rtl"] .form-row {
+    flex-direction: row-reverse;
+}
+html[dir="rtl"] .auth-footer a {
+    margin-left: 5px;
+}
+</STYle>
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <form method="POST" action="" class="auth-form">
+            {{ form.hidden_tag() }}
+
+            <h2 class="auth-title">{{ _("إنشاء حساب جديد") }}</h2>
+
+            <!-- الاسم الأول + الاسم الأخير -->
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form.first_name.label(class="form-label") }}
+                    {{ form.first_name(class="form-control", placeholder=_("الاسم الأول")) }}
+                    {% for error in form.first_name.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.last_name.label(class="form-label") }}
+                    {{ form.last_name(class="form-control", placeholder=_("الاسم الأخير")) }}
+                    {% for error in form.last_name.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- اسم المستخدم -->
+            <div class="form-group">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-control", placeholder=_("اسم المستخدم")) }}
+                {% for error in form.username.errors %}
+                    <span class="form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- البريد الإلكتروني -->
+            <div class="form-group">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control", placeholder=_("البريد الإلكتروني")) }}
+                {% for error in form.email.errors %}
+                    <span class="form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- الدور -->
+            <div class="form-group">
+                {{ form.role.label(class="form-label") }}
+                {{ form.role(class="form-select") }}
+                {% for error in form.role.errors %}
+                    <span class="form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- كلمة المرور + التأكيد -->
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form.password.label(class="form-label") }}
+                    {{ form.password(class="form-control", placeholder=_("كلمة المرور")) }}
+                    {% for error in form.password.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.confirm_password.label(class="form-label") }}
+                    {{ form.confirm_password(class="form-control", placeholder=_("تأكيد كلمة المرور")) }}
+                    {% for error in form.confirm_password.errors %}
+                        <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- زر التسجيل -->
+            <div class="form-group">
+                {{ form.submit(class="btn-submit") }}
+            </div>
+
+        </form>
+
+        <!-- أسفل النموذج -->
+        <div class="auth-footer">
+            <small>
+                {{ _("هل لديك حساب بالفعل؟") }}
+                <a href="{{ url_for('auth.login') }}">
+                    {{ _("تسجيل الدخول") }}
+                </a>
+            </small>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

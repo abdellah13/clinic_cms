@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* ===============================
+   Appointment Form Page
+================================ */
+
+.appointment-form-container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Form Card */
+.appointment-form {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Fieldset */
+.appointment-form-fieldset {
+    border: none;
+    padding: 0;
+}
+
+/* Legend */
+.appointment-form-legend {
+    text-align: center;
+    font-weight: 700;
+    color: #2c3e50;
+    padding-bottom: 8px;
+}
+
+/* Groups */
+.appointment-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Labels */
+.appointment-form-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+/* Inputs & Select */
+.appointment-form-input,
+.appointment-form-select,
+.appointment-form-textarea {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    font-size: 0.95rem;
+    transition: 0.2s ease;
+    outline: none;
+    background-color: #fff;
+}
+
+.appointment-form-input:focus,
+.appointment-form-select:focus,
+.appointment-form-textarea:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.15rem rgba(13,110,253,.25);
+}
+
+/* Errors */
+.appointment-form-error {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+/* Button */
+.appointment-form-btn {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background-color: #0d6efd;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+    width: 100%;
+}
+
+.appointment-form-btn:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   Animation
+================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 576px) {
+
+    .appointment-form {
+        padding: 15px !important;
+    }
+
+    .appointment-form-legend {
+        font-size: 1.3rem;
+    }
+
+    .appointment-form-btn {
+        font-size: 0.95rem;
+    }
+
+}
+
+/* ===============================
+   RTL Support
+================================ */
+html[dir="rtl"] .appointment-form-error {
+    text-align: right;
+}
+</style>
+
+<div class="appointment-form-container">
+    <form method="POST" action="" class="appointment-form p-4 p-md-5 border rounded-3 bg-light">
+        {{ form.hidden_tag() }}
+
+        <fieldset class="appointment-form-fieldset">
+            <legend class="appointment-form-legend mb-4 border-bottom">{{ _('حجز موعد جديد') }}</legend>
+
+            <div class="appointment-form-group mb-3">
+                {{ form.doctor.label(class="appointment-form-label") }}
+                {{ form.doctor(class="appointment-form-select") }}
+                {% for error in form.doctor.errors %}
+                    <span class="appointment-form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 appointment-form-group mb-3">
+                    {{ form.start_time.label(class="appointment-form-label") }}
+                    {{ form.start_time(class="appointment-form-input") }}
+                    {% for error in form.start_time.errors %}
+                        <span class="appointment-form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                <div class="col-md-6 appointment-form-group mb-3">
+                    {{ form.end_time.label(class="appointment-form-label") }}
+                    {{ form.end_time(class="appointment-form-input") }}
+                    {% for error in form.end_time.errors %}
+                        <span class="appointment-form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="appointment-form-group mb-3">
+                {{ form.reason.label(class="appointment-form-label") }}
+                {{ form.reason(class="appointment-form-textarea", rows="5") }}
+                {% for error in form.reason.errors %}
+                    <span class="appointment-form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+        </fieldset>
+
+        <div class="appointment-form-group">
+            {{ form.submit(class="appointment-form-btn", value=_('إرسال')) }}
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="mb-4">{{ _('سجل النشاطات') }} (Audit Logs)</h1>
+
+<div class="card">
+    <div class="card-header">
+        {{ _('سجل جميع العمليات الحساسة في النظام') }}
+    </div>  
+
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>{{ _('التاريخ والوقت') }}</th>
+                    <th>{{ _('المستخدم') }}</th>
+                    <th>{{ _('العملية') }}</th>
+                    <th>{{ _('تفاصيل') }}</th>
+                    <th>{{ _('عنوان IP') }}</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+
+                    <td>
+                        {% if log.user_log %}
+                            {{ log.user_log.username }}
+                        {% else %}
+                            {{ _('النظام / غير مصادق') }}
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="badge bg-secondary">
+                            {{ _(log.action) }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ _(log.details) if log.details else _('لا توجد تفاصيل إضافية') }}
+                    </td>
+
+                    <td>{{ log.ip_address }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock content %}
+

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* admin  appointments.html */
+
+/* ===============================
+   Appointments Log Page Styles
+   =============================== */
+
+.appointments-log-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.appointments-log-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* Card */
+.appointments-log-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.appointments-log-card-body {
+    padding: 20px;
+    overflow-x: auto; /* Scroll أفقي للهواتف */
+}
+
+/* Table */
+.appointments-log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.appointments-log-thead {
+    background-color: #f4f6f9;
+}
+
+.appointments-log-th,
+.appointments-log-td {
+    padding: 12px 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.appointments-log-th {
+    font-weight: 600;
+    color: #2c3e50;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.appointments-log-td {
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+.appointments-log-row:hover {
+    background-color: #f7fbff;
+}
+
+/* RTL support */
+html[dir="rtl"] .appointments-log-th,
+html[dir="rtl"] .appointments-log-td {
+    text-align: right;
+}
+
+/* Responsive table scroll */
+@media (max-width: 768px) {
+    .appointments-log-card-body {
+        overflow-x: auto;
+    }
+
+    .appointments-log-table {
+        min-width: 700px;
+    }
+}
+
+</style>
+
+<div class="appointments-log-container">
+
+    <h1 class="appointments-log-title mb-4">{{ _(title) }}</h1>
+
+    <div class="appointments-log-card">
+        <div class="appointments-log-card-body">
+            <table class="appointments-log-table">
+                <thead class="appointments-log-thead">
+                    <tr>
+                        <th class="appointments-log-th">{{ _('المريض') }}</th>
+                        <th class="appointments-log-th">{{ _('الطبيب') }}</th>
+                        <th class="appointments-log-th">{{ _('تاريخ ووقت البداية') }}</th>
+                        <th class="appointments-log-th">{{ _('تاريخ ووقت النهاية') }}</th>
+                        <th class="appointments-log-th">{{ _('الحالة') }}</th>
+                        <th class="appointments-log-th">{{ _('سبب الموعد') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="appointments-log-tbody">
+                    {% for appointment in appointments %}
+                    <tr class="appointments-log-row">
+                        <td class="appointments-log-td">{{ appointment.patient.get_full_name() }}</td>
+                        <td class="appointments-log-td">{{ appointment.doctor.get_full_name() }}</td>
+                        <td class="appointments-log-td">{{ appointment.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="appointments-log-td">{{ appointment.end_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="appointments-log-td">{{ _(appointment.status) }}</td>
+                        <td class="appointments-log-td">{{ _(appointment.reason) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="appointments-log-td text-center">{{ _('لا توجد مواعيد') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,194 @@
+{% extends "admin/dashboard.html" %}
+{% block content %}
+
+<style>
+    /* ===============================
+   Patient Registration Page
+================================ */
+
+.container-1 {
+    padding: 20px;
+}
+
+.row-patient {
+    display: flex;
+    justify-content: center;
+}
+
+.col-md-6-patient {
+    width: 100%;
+    max-width: 550px;
+}
+
+/* Card */
+.card-patient {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Card header */
+.card-header {
+    padding: 15px;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* Card body */
+.card-body {
+    padding: 20px;
+}
+
+/* Form fields */
+.form-label {
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 8px 12px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+}
+
+/* Buttons */
+.btn-success {
+    background-color: #1aaca4;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    color: #ffffff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-success:hover {
+    background-color: #3468f8;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Card footer */
+.card-footer {
+    padding: 12px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.card-footer .btn-outline-secondary {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* Alerts */
+.alert {
+    font-size: 0.9rem;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .col-md-6-patient {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    .card-patient {
+        border-radius: 12px;
+    }
+}
+
+/* RTL support */
+html[dir="rtl"] .form-label {
+    text-align: right;
+}
+html[dir="rtl"] .card-footer .btn-outline-secondary {
+    float: none;
+}    
+</style>
+
+<div class="container-1 mt-4">
+    <div class="row-patient justify-content-center">
+        <div class="col-md-6-patient">
+
+            <div class="card-patient shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center rounded-top-4">
+                    <h4 class="mb-0">{{ _("تسجيل مريض جديد") }}</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- رسائل النظام -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                      {% if messages %}
+                        {% for category, message in messages %}
+                          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                          </div>
+                        {% endfor %}
+                      {% endif %}
+                    {% endwith %}
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("الاسم الأول") }}</label>
+                            <input type="text" name="first_name" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("اسم العائلة") }}</label>
+                            <input type="text" name="last_name" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("رقم البطاقة الوطنية") }}</label>
+                            <input type="text" name="national_id" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ _("رقم الهاتف") }}</label>
+                            <input type="text" name="phone" class="form-control" required>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-person-plus-fill"></i>
+                                {{ _("إنشاء حساب المريض") }}
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center bg-light">
+                    <a href="{{ url_for('admin.manage_users') }}" class="btn btn-outline-secondary btn-sm">
+                        {{ _("العودة لإدارة المستخدمين") }}
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

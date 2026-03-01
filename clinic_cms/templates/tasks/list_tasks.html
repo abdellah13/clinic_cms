@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    
+/* tasks list */
+
+/* ===============================
+   Tasks Manage Page Styles
+   =============================== */
+
+.tasks-manage-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.tasks-manage-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2c3e50;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Card */
+.tasks-manage-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.tasks-manage-card-body {
+    padding: 20px;
+    overflow-x: auto; /* Scroll أفقي في الهاتف */
+}
+
+/* Table */
+.tasks-manage-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tasks-manage-thead {
+    background-color: #f4f6f9;
+}
+
+.tasks-manage-th,
+.tasks-manage-td {
+    padding: 12px 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tasks-manage-th {
+    font-weight: 600;
+    color: #2c3e50;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.tasks-manage-td {
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+.tasks-manage-row:hover {
+    background-color: #f7fbff;
+}
+
+/* Badges */
+.tasks-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.tasks-badge-success { background-color: #d4edda; color: #155724; }
+.tasks-badge-info    { background-color: #d1ecf1; color: #0c5460; }
+.tasks-badge-warning { background-color: #fff3cd; color: #856404; }
+
+/* Buttons */
+.tasks-manage-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.tasks-manage-btn-info    { background-color: #17a2b8; color: #fff; }
+.tasks-manage-btn-info:hover { background-color: #0d515c; }
+
+.tasks-manage-btn-success { background-color: #2e6fe9; color: #fff; }
+.tasks-manage-btn-success:hover { background-color: #0d2838; }
+
+/* Inline form */
+.tasks-manage-form-inline {
+    display: inline;
+}
+
+/* Actions layout (buttons spacing) */
+.tasks-manage-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* RTL support */
+html[dir="rtl"] .tasks-manage-th,
+html[dir="rtl"] .tasks-manage-td {
+    text-align: right;
+}
+
+/* Responsive table scroll */
+@media (max-width: 768px) {
+    .tasks-manage-card-body {
+        overflow-x: auto;
+    }
+
+    .tasks-manage-table {
+        min-width: 700px;
+    }
+}
+
+/* Mobile: stack buttons vertically */
+@media (max-width: 576px) {
+    .tasks-manage-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .tasks-manage-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+
+<div class="tasks-manage-container">
+
+    <h1 class="tasks-manage-title mb-4">{{ _(title) }}</h1>
+
+    {% if current_user.role.name in ['Admin', 'Staff'] %}
+        <a href="{{ url_for('tasks.new_task') }}" class="tasks-manage-btn tasks-manage-btn-success mb-3">{{ _("إنشاء مهمة جديدة") }}</a>
+    {% endif %}
+
+    <div class="tasks-manage-card">
+        <div class="tasks-manage-card-body">
+            <table class="tasks-manage-table">
+                <thead class="tasks-manage-thead">
+                    <tr>
+                        <th class="tasks-manage-th">{{ _("العنوان") }}</th>
+                        <th class="tasks-manage-th">{{ _("المُعين له") }}</th>
+                        <th class="tasks-manage-th">{{ _("تاريخ الاستحقاق") }}</th>
+                        <th class="tasks-manage-th">{{ _("الحالة") }}</th>
+                        <th class="tasks-manage-th">{{ _("الإجراءات") }}</th>
+                    </tr>
+                </thead>
+                <tbody class="tasks-manage-tbody">
+                    {% for task in tasks %}
+                    <tr class="tasks-manage-row">
+                        <td class="tasks-manage-td">{{ task.title }}</td>
+                        <td class="tasks-manage-td">{{ task.assigned_to.first_name }} {{ task.assigned_to.last_name }}</td>
+                        <td class="tasks-manage-td">{{ task.due_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="tasks-manage-td">
+                            {% if task.status == 'Done' %}
+                                <span class="tasks-badge tasks-badge-success">{{ _(task.status) }}</span>
+                            {% elif task.status == 'In Progress' %}
+                                <span class="tasks-badge tasks-badge-info">{{ _(task.status) }}</span>
+                            {% else %}
+                                <span class="tasks-badge tasks-badge-warning">{{ _(task.status) }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="tasks-manage-td">
+                            <div class="tasks-manage-actions">
+                                <a href="{{ url_for('tasks.update_task', task_id=task.id) }}" class="tasks-manage-btn tasks-manage-btn-info">{{ _("تحديث") }}</a>
+
+                                {% if current_user.id == task.assigned_to_id or current_user.role.name in ['Admin', 'Staff'] %}
+                                <form method="POST" action="{{ url_for('tasks.update_task_status', task_id=task.id) }}" class="tasks-manage-form-inline">
+                                    <input type="hidden" name="status" value="Done">
+                                    <button type="submit" class="tasks-manage-btn tasks-manage-btn-success">{{ _("إنهاء") }}</button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="tasks-manage-td text-center">{{ _('لا توجد مهام') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+

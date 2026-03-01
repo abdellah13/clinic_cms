@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* ==========================
+   تصميم متطور لعرض السجل الطبي
+========================== */
+.container-view {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container-view h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* البطاقات */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.card-header {
+    background-color: #f1f5ff;
+    font-weight: 700;
+    color: #1e3a8a;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* المحتوى داخل البطاقة */
+.card-body p {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.alert {
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 0.95rem;
+}
+
+/* ألوان خاصة لكل قسم */
+.alert-secondary {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+.alert-light {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* الملفات المرفقة */
+.list-group-item {
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-outline-primary {
+    border-radius: 6px;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: #1e88e5;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background: linear-gradient(90deg, #28a745, #3ac162);
+    border: none;
+    font-weight: 600;
+    padding: 8px 0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(58, 193, 98, 0.3);
+}
+
+/* --- Media Queries --- */
+
+/* شاشات أصغر من 1200px */
+@media (max-width: 1200px) {
+    .container-view h1 {
+        font-size: 2.2rem;
+    }
+}
+
+/* شاشات أصغر من 992px */
+@media (max-width: 992px) {
+    .container-view h1 {
+        font-size: 2rem;
+    }
+    .card-body p {
+        font-size: 0.95rem;
+    }
+}
+
+/* شاشات أصغر من 768px */
+@media (max-width: 768px) {
+    .container-view {
+        padding: 0 10px;
+    }
+    .container-view h1 {
+        font-size: 1.8rem;
+    }
+    .card-body p {
+        font-size: 0.9rem;
+    }
+}
+
+/* شاشات أصغر من 480px */
+@media (max-width: 480px) {
+    .row {
+        display: block;
+    }
+    .col-md-8, .col-md-4 {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .card-body p {
+        font-size: 0.85rem;
+    }
+    .btn-outline-primary, .btn-success {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+}
+</style>
+<div class="container-view">
+    <h1 class="mb-4">{{ _("السجل الطبي رقم:") }} {{ record.id }}</h1>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">{{ _("تفاصيل السجل") }}</div>
+                <div class="card-body">
+                    <p><strong>{{ _("المريض:") }}</strong> {{ record.patient_record.first_name }} {{ record.patient_record.last_name }}</p>
+                    <p><strong>{{ _("الطبيب المشرف:") }}</strong> {{ record.doctor.first_name if record.doctor else _("غير محدد") }}</p>
+                    <p><strong>{{ _("تاريخ السجل:") }}</strong> {{ record.record_date.strftime('%Y-%m-%d %H:%M') }}</p>
+                    <hr>
+                    <p><strong>{{ _("التشخيص:") }}</strong></p>
+                    <p class="alert alert-secondary">{{ record.diagnosis }}</p>
+                    <p><strong>{{ _("ملاحظات الطبيب:") }}</strong></p>
+                    <p class="alert alert-light">{{ record.notes }}</p>
+                    <p><strong>{{ _("الوصفة الطبية:") }}</strong></p>
+                    <p class="alert alert-success">{{ record.prescription }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">{{ _("الملفات المرفقة") }}</div>
+                <div class="card-body">
+                    <ul class="list-group mb-3">
+                        {% for attachment in record.attachments %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {{ attachment.file_name }}
+                                <a href="{{ url_for('records.download_attachment', attachment_id=attachment.id) }}" class="btn btn-sm btn-outline-primary">
+                                    {{ _("تحميل") }}
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="list-group-item text-muted">{{ _("لا توجد ملفات مرفقة.") }}</li>
+                        {% endfor %}
+                    </ul>
+                    
+                    {% if current_user.role.name in ['Admin', 'Doctor', 'Staff'] %}
+                        <form method="POST" action="{{ url_for('records.upload_attachment', record_id=record.id) }}" enctype="multipart/form-data">
+                            {{ attachment_form.hidden_tag() }}
+                            <div class="form-group mb-3">
+                                {{ attachment_form.file.label(class="form-control-label") }}
+                                {{ attachment_form.file(class="form-control") }}
+                                {% for error in attachment_form.file.errors %}
+                                    <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="form-group">
+                                {{ attachment_form.submit(class="btn btn-sm btn-success w-100") }}
+                            </div>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+

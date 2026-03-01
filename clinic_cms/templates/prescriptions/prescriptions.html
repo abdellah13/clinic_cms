@@ -1,0 +1,157 @@
+{% extends "admin/dashboard.html" %}
+{% block content %}
+
+<style>
+
+    /* ===============================
+   Prescription List Page
+================================ */
+
+.prescription-list-container {
+    padding: 20px;
+}
+
+/* Title */
+.prescription-list-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+/* Actions */
+.prescription-list-actions {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.prescription-list-add-btn {
+    display: inline-block;
+    background-color: #0c68a5;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.prescription-list-add-btn:hover {
+    background-color: #189ce9;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Table Wrapper */
+.prescription-list-table-wrapper {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Table */
+.prescription-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.prescription-list-table thead {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.prescription-list-table th,
+.prescription-list-table td {
+    padding: 12px 14px;
+    text-align: center;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Zebra rows */
+.prescription-list-table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+/* Hover */
+.prescription-list-table tbody tr:hover {
+    background-color: #e9f2ff;
+}
+
+/* View Button */
+.prescription-list-view-btn {
+    background-color: #0dcaf0;
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.prescription-list-view-btn:hover {
+    background-color: #31d2f2;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+
+    .prescription-list-title {
+        font-size: 1.4rem;
+    }
+
+    .prescription-list-add-btn {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+}
+</style>
+
+<div class="prescription-list-container">
+
+    <h2 class="prescription-list-title">قائمة الوصفات الطبية</h2>
+
+    <div class="prescription-list-actions">
+        <a href="{{ url_for('prescriptions.create_prescription') }}" class="prescription-list-add-btn">
+            ➕ إضافة وصفة جديدة
+        </a>
+    </div>
+
+    <div class="prescription-list-table-wrapper">
+        <table class="prescription-list-table">
+            <thead>
+                <tr>
+                    <th>المريض</th>
+                    <th>الطبيب</th>
+                    <th>الأدوية</th>
+                    <th>الإجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prescription in prescriptions %}
+                <tr>
+                    <td>{{ prescription.patient.get_full_name() }}</td>
+                    <td>{{ prescription.doctor.get_full_name() }}</td>
+                    <td>{{ prescription.medication|truncate(30) }}</td>
+                    <td>
+                        <a href="{{ url_for('prescriptions.view_prescription', id=prescription.id) }}"
+                           class="prescription-list-view-btn">
+                            عرض
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
+

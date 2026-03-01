@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* ===============================
+   Patient Dashboard Main Style
+================================ */
+
+.patient-dashboard-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* Title */
+.patient-dashboard-title {
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* ===============================
+   Stats Section
+================================ */
+
+.patient-dashboard-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.patient-dashboard-stats p {
+    margin: 0;
+    font-size: 1rem;
+    color: #444;
+}
+
+.patient-dashboard-number {
+    font-weight: bold;
+    color: #0d6efd;
+    margin-inline-start: 6px;
+}
+
+/* ===============================
+   Subtitle
+================================ */
+
+.patient-dashboard-subtitle {
+    margin-top: 35px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* ===============================
+   Table
+================================ */
+
+.patient-dashboard-table-container {
+    overflow-x: auto;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.patient-dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    min-width: 600px;
+}
+
+.patient-dashboard-table thead {
+    background: linear-gradient(135deg, #0d6efd, #4dabf7);
+    color: #fff;
+}
+
+.patient-dashboard-table th,
+.patient-dashboard-table td {
+    padding: 14px 12px;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 1px solid #eee;
+}
+
+.patient-dashboard-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.patient-dashboard-table tbody tr:hover {
+    background-color: #f1f7ff;
+}
+
+/* Empty text */
+.patient-dashboard-table td {
+    color: #444;
+}
+
+/* ===============================
+   Actions
+================================ */
+
+.patient-dashboard-actions {
+    text-align: center;
+}
+
+.patient-dashboard-btn {
+    display: inline-block;
+    padding: 10px 26px;
+    border-radius: 14px;
+    background-color: #198754;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.patient-dashboard-btn:hover {
+    background-color: #157347;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   Responsive
+================================ */
+
+@media (max-width: 768px) {
+
+    .patient-dashboard-stats {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .patient-dashboard-title {
+        font-size: 1.4rem;
+    }
+
+    .patient-dashboard-table {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .patient-dashboard-container {
+        padding: 15px;
+    }
+
+    .patient-dashboard-btn {
+        width: 100%;
+        padding: 12px;
+    }
+}
+
+/* ===============================
+   RTL Support
+================================ */
+
+html[dir="rtl"] .patient-dashboard-stats p {
+    text-align: right;
+}
+
+html[dir="rtl"] .patient-dashboard-table th,
+html[dir="rtl"] .patient-dashboard-table td {
+    text-align: center;
+}
+</style>
+
+<div class="patient-dashboard-container">
+    <h1 class="patient-dashboard-title mb-4">{{ _("لوحة تحكم المريض") }}</h1>
+
+    <!-- ===================== المواعيد والرسائل ===================== -->
+    <div class="patient-dashboard-stats mb-4">
+        <p>{{ _("المواعيد المؤكدة:") }} <span class="patient-dashboard-number">{{ stats.confirmed_appointments }}</span></p>
+        <p>{{ _("المواعيد المعلقة:") }} <span class="patient-dashboard-number">{{ stats.pending_appointments }}</span></p>
+        <p>{{ _("رسائل غير مقروءة:") }} <span class="patient-dashboard-number">{{ stats.unread_messages }}</span></p>
+    </div>
+
+    <!-- ===================== السجلات الطبية ===================== -->
+    <h3 class="patient-dashboard-subtitle">{{ _("آخر السجلات الطبية") }}</h3>
+
+    {% if stats.recent_records %}
+    <div class="patient-dashboard-table-container">
+        <table class="patient-dashboard-table">
+            <thead>
+                <tr>
+                    <th>{{ _("تاريخ السجل") }}</th>
+                    <th>{{ _("التشخيص") }}</th>
+                    <th>{{ _("ملاحظات الطبيب") }}</th>
+                    <th>{{ _("الوصفة الطبية") }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in stats.recent_records %}
+                <tr>
+                    <td>{{ record.record_date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ record.diagnosis or _("لا يوجد") }}</td>
+                    <td>{{ record.notes or _("لا يوجد") }}</td>
+                    <td>
+                        {% if record.prescription %}
+                            {{ record.prescription }}
+                        {% else %}
+                            {{ _("لا يوجد") }}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>{{ _("لا توجد سجلات طبية حتى الآن.") }}</p>
+    {% endif %}
+
+    <!-- ===================== رابط للوصفات الطبية الخاصة بالمريض ===================== -->
+    <div class="patient-dashboard-actions mt-4">
+        <a href="{{ url_for('prescriptions.prescriptions_list') }}" class="patient-dashboard-btn">
+            {{ _("عرض وصفاتي الطبية") }}
+        </a>
+    </div>
+</div>
+
+{% endblock %}
+
+
